@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Configurações de Alertas{% endblock %}
+{% block content %}
+
+<h2 style="font-size:22px;font-weight:700;margin-bottom:24px;">⚙️ Alertas em Tempo Real</h2>
+
+<div class="card">
+  <div class="card-title">🔔 Status dos Canais</div>
+  <div style="display:grid;gap:16px;">
+
+    <div style="display:flex;align-items:center;gap:16px;padding:16px;background:var(--bg);border-radius:var(--radius);">
+      <span style="font-size:32px;">📱</span>
+      <div style="flex:1;">
+        <div style="font-weight:600;margin-bottom:4px;">Telegram Bot</div>
+        <div style="color:var(--text-muted);font-size:12px;">Alertas instantâneos via bot no Telegram</div>
+      </div>
+      <span class="badge {% if telegram %}badge-green{% else %}badge-red{% endif %}">
+        {% if telegram %}✅ Ativo{% else %}❌ Não configurado{% endif %}
+      </span>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:16px;padding:16px;background:var(--bg);border-radius:var(--radius);">
+      <span style="font-size:32px;">💬</span>
+      <div style="flex:1;">
+        <div style="font-weight:600;margin-bottom:4px;">Discord Webhook</div>
+        <div style="color:var(--text-muted);font-size:12px;">Alertas em canal do Discord</div>
+      </div>
+      <span class="badge {% if discord %}badge-green{% else %}badge-red{% endif %}">
+        {% if discord %}✅ Ativo{% else %}❌ Não configurado{% endif %}
+      </span>
+    </div>
+
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">📄 Como Configurar</div>
+  <p style="color:var(--text-muted);margin-bottom:16px;font-size:13px;">
+    Edite o arquivo <code style="background:var(--bg);padding:2px 6px;border-radius:4px;">.env</code> na raiz do projeto:
+  </p>
+  <pre style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px;font-family:var(--mono);font-size:12px;overflow-x:auto;color:var(--accent2);">
+# Telegram Bot
+TELEGRAM_BOT_TOKEN=seu_token_aqui
+TELEGRAM_CHAT_ID=seu_chat_id_aqui
+
+# Discord Webhook
+DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/...</pre>
+  <p style="color:var(--text-muted);font-size:12px;margin-top:12px;">
+    Após editar, reinicie o servidor Flask para aplicar as configurações.
+  </p>
+</div>
+
+<div class="card">
+  <div class="card-title">🚨 Eventos Monitorados</div>
+  <table>
+    <thead><tr><th>Evento</th><th>Descrição</th><th>Criticidade</th></tr></thead>
+    <tbody>
+      <tr><td>LOGIN_SUCCESS</td><td>Autenticação bem-sucedida</td><td><span class="badge badge-green">Info</span></td></tr>
+      <tr><td>LOGIN_FAILURE</td><td>Senha incorreta</td><td><span class="badge" style="background:rgba(210,153,34,.2);color:var(--warning);">Atenção</span></td></tr>
+      <tr><td>BRUTE_FORCE</td><td>Cofre bloqueado por múltiplas falhas</td><td><span class="badge badge-red">Crítico</span></td></tr>
+      <tr><td>CREDENTIAL_ADD</td><td>Nova credencial adicionada</td><td><span class="badge badge-green">Info</span></td></tr>
+      <tr><td>CREDENTIAL_DEL</td><td>Credencial removida</td><td><span class="badge" style="background:rgba(210,153,34,.2);color:var(--warning);">Atenção</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

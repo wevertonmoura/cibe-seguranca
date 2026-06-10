@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Histórico de Acessos{% endblock %}
+{% block content %}
+
+<h2 style="font-size:22px;font-weight:700;margin-bottom:24px;">📋 Histórico de Acessos</h2>
+
+<div class="card" style="padding:0;overflow:hidden;">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Data / Hora</th>
+        <th>IP</th>
+        <th>Resultado</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for log in logs %}
+      <tr>
+        <td style="color:var(--text-muted);font-size:12px;">{{ log.id }}</td>
+        <td class="mono" style="font-size:12px;">{{ log.timestamp[:19].replace('T', ' ') }}</td>
+        <td class="mono" style="font-size:12px;">{{ log.ip_address or '—' }}</td>
+        <td>
+          {% if log.success %}
+            <span class="badge badge-green">✅ Sucesso</span>
+          {% else %}
+            <span class="badge badge-red">❌ Falha</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+      {% if not logs %}
+      <tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:32px;">Nenhum registro ainda.</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}
